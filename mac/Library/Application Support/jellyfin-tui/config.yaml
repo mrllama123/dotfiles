@@ -5,4 +5,5 @@ servers:
 
 art: true
 persist: true
-
+lyrics: 'never'
+album_column: true

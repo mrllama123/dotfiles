@@ -95,7 +95,7 @@ if [ -f "$HOME/.env-vars-secrets" ]; then
     source "$HOME/.env-vars-secrets"
 fi
 
-export PATH="$HOME/bin:$HOME/.local/bin/env:$PATH"
+export PATH="$HOME/bin:$HOME/.local/bin/env:$HOME/.local/bin:$PATH"
 # setup golang zsh
 # . ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh
 

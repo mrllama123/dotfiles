@@ -7,3 +7,4 @@ art: true
 persist: true
 lyrics: 'never'
 album_column: true
+album_column_threshold: 140 

@@ -125,4 +125,4 @@ export PATH="$HOME/bin:$HOME/.local/bin/env:$PATH"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 
-. "$HOME/.local/bin/env"
+#. "$HOME/.local/bin/env"

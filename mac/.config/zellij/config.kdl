@@ -191,6 +191,13 @@ keybinds clear-defaults=true {
                 quick_jump true
             }
         }
+        bind "Ctrl \\" {
+            LaunchOrFocusPlugin "file:~/.config/zellij/plugins/zellij-workspace.wasm" {
+                floating true
+                replace_current_session true // default false: replace current session with selected layout
+                debug false                     // display debug info, config, parse command etc
+            }
+        }
     }
     shared_except "locked" "move" {
         bind "Ctrl h" { SwitchToMode "move"; }
@@ -654,7 +661,7 @@ show_startup_tips false
 // discovery then reports `pi PI_SKIP_VERSION_CHECK=1`, so resurrecting a
 // session re-runs pi with that env var as a positional argument.
 // Strip leading/trailing `VAR=value` tokens from every discovered command.
-post_command_discovery_hook "echo \"$RESURRECT_COMMAND\" | sed -E 's/^[A-Za-z_][A-Za-z0-9_]*=[^ ]* //; s/ [A-Za-z_][A-Za-z0-9_]*=[^ ]*//g'"
+//post_command_discovery_hook "echo \"$RESURRECT_COMMAND\" | sed -E 's/^[A-Za-z_][A-Za-z0-9_]*=[^ ]* //; s/ [A-Za-z_][A-Za-z0-9_]*=[^ ]*//g'"
 
 // Number of async worker tasks to spawn per active client.
 //

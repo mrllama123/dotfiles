@@ -9,7 +9,6 @@ rex.mode("move", { exclusive = true })
 rex.mode("scroll", { exclusive = true })
 rex.mode("search", { exclusive = true })
 rex.mode("session", { exclusive = true })
--- rex.mode("tmux", { exclusive = true })
 
 rex.action{
   name  = "then_normal",
@@ -34,9 +33,9 @@ local function bind_modes(modes, key, action, args)
   end
 end
 
-local all_modes = { "locked", "pane", "tab", "resize", "move", "scroll", "search", "session", "tmux" }
-local unlocked_modes = { "pane", "tab", "resize", "move", "scroll", "search", "session", "tmux" }
-local no_scroll_modes = { "locked", "pane", "tab", "resize", "move", "search", "session", "tmux" }
+local all_modes = { "locked", "pane", "tab", "resize", "move", "scroll", "search", "session" }
+local unlocked_modes = { "pane", "tab", "resize", "move", "scroll", "search", "session" }
+local no_scroll_modes = { "locked", "pane", "tab", "resize", "move", "search", "session" }
 
 -- Enter key modes (shared_except bindings); Rex's normal mode has no name.
 rex.bind("ctrl+g", "client.mode.enter", { name = "locked" })
@@ -44,30 +43,30 @@ rex.bind("ctrl+g", "client.mode.enter", { name = "locked" })
 rex.bind("locked/ctrl+g", "client.mode.exit_all")
 
 rex.bind("ctrl+h", "client.mode.enter", { name = "move" })
--- bind_modes({ "pane", "tab", "resize", "scroll", "search", "session", "tmux" }, "ctrl+h", "client.mode.enter", { name = "move" })
+-- bind_modes({ "pane", "tab", "resize", "scroll", "search", "session" }, "ctrl+h", "client.mode.enter", { name = "move" })
 rex.bind("move/ctrl+h", "client.mode.exit_all")
 
 rex.bind("ctrl+o", "client.mode.enter", { name = "session" })
-bind_modes({ "pane", "tab", "resize", "move", "scroll", "search", "tmux" }, "ctrl+o", "client.mode.enter", { name = "session" })
+bind_modes({ "pane", "tab", "resize", "move", "scroll", "search" }, "ctrl+o", "client.mode.enter", { name = "session" })
 rex.bind("session/ctrl+o", "client.mode.exit_all")
 
 rex.bind("ctrl+s", "client.mode.enter", { name = "scroll" })
--- bind_modes({ "pane", "tab", "resize", "move", "search", "session", "tmux" }, "ctrl+s", "client.mode.enter", { name = "scroll" })
+-- bind_modes({ "pane", "tab", "resize", "move", "search", "session" }, "ctrl+s", "client.mode.enter", { name = "scroll" })
 rex.bind("scroll/ctrl+s", "client.mode.exit_all")
 
 -- rex.bind("ctrl+b", "client.mode.enter", { name = "tmux" })
 -- bind_modes({ "pane", "tab", "resize", "move", "session" }, "ctrl+b", "client.mode.enter", { name = "tmux" })
 
 rex.bind("ctrl+t", "client.mode.enter", { name = "tab" })
--- bind_modes({ "pane", "resize", "move", "scroll", "search", "session", "tmux" }, "ctrl+t", "client.mode.enter", { name = "tab" })
+-- bind_modes({ "pane", "resize", "move", "scroll", "search", "session" }, "ctrl+t", "client.mode.enter", { name = "tab" })
 rex.bind("tab/ctrl+t", "client.mode.exit_all")
 
 rex.bind("ctrl+p", "client.mode.enter", { name = "pane" })
--- bind_modes({ "tab", "resize", "move", "scroll", "search", "session", "tmux" }, "ctrl+p", "client.mode.enter", { name = "pane" })
+-- bind_modes({ "tab", "resize", "move", "scroll", "search", "session" }, "ctrl+p", "client.mode.enter", { name = "pane" })
 rex.bind("pane/ctrl+p", "client.mode.exit_all")
 
 rex.bind("ctrl+n", "client.mode.enter", { name = "resize" })
--- bind_modes({ "pane", "tab", "move", "scroll", "search", "session", "tmux" }, "ctrl+n", "client.mode.enter", { name = "resize" })
+-- bind_modes({ "pane", "tab", "move", "scroll", "search", "session" }, "ctrl+n", "client.mode.enter", { name = "resize" })
 rex.bind("resize/ctrl+n", "client.mode.exit_all")
 
 -- Zellij shared mode navigation: MoveFocusOrTab maps to pane.focus; Rex does not
@@ -173,29 +172,7 @@ rex.bind("pane/x", "then_normal", { action = "pane.close" })
 -- rex.bind("tmux/x", "then_normal", { action = "pane.close" })
 
 -- Shared mode exit keys.
-for _, mode in ipairs({ "pane", "tab", "resize", "move", "scroll", "search", "session", "tmux" }) do
+for _, mode in ipairs({ "pane", "tab", "resize", "move", "scroll", "search", "session" }) do
   rex.bind(mode .. "/enter", "client.mode.exit_all")
   rex.bind(mode .. "/esc", "client.mode.exit_all")
 end
-
--- tmux mode
--- for _, item in ipairs({
---   { key = "left", direction = "left" },
---   { key = "down", direction = "down" },
---   { key = "up", direction = "up" },
---   { key = "right", direction = "right" },
---   { key = "h", direction = "left" },
---   { key = "j", direction = "down" },
---   { key = "k", direction = "up" },
---   { key = "l", direction = "right" },
--- }) do
---   rex.bind("tmux/" .. item.key, "then_normal", { action = "pane.focus", args = { direction = item.direction } })
--- end
--- rex.bind("tmux/shift+'", "then_normal", { action = "pane.split", args = { direction = "down" } })
--- rex.bind("tmux/shift+5", "then_normal", { action = "pane.split", args = { direction = "right" } })
--- rex.bind("tmux/c", "then_normal", { action = "client.tab.new" })
--- rex.bind("tmux/n", "then_normal", { action = "client.tab.next" })
--- rex.bind("tmux/p", "then_normal", { action = "client.tab.previous" })
--- rex.bind("tmux/o", "pane.focus_next")
--- rex.bind("tmux/z", "then_normal", { action = "pane.zoom" })
--- rex.bind("tmux/[", "client.mode.enter", { name = "scroll" })

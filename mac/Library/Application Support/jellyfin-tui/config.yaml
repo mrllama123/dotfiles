@@ -1,7 +1,8 @@
 servers:
 - name: Home Server
-  quick_connect: true
+  # quick_connect: true
   url: https://jellyfin.inteligensia.duckdns.org
+  username: admin
 
 art: true
 persist: true
